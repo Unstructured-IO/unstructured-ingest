@@ -1,0 +1,25 @@
+CHANGELOG.md
+  s_954aa9e1902735::t_fe71366fb3068b 1-6
+test/unit/utils/test_string_and_date_utils_logging.py
+  s_954aa9e1902735::t_0890df400946c1 1-20
+unstructured_ingest/__version__.py
+  s_954aa9e1902735::t_7e790d238d1603 1
+unstructured_ingest/utils/string_and_date_utils.py
+  s_954aa9e1902735::t_33610f7eb15bc1 73-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "8b2425a82e33c0316faead52d8fafc5d22ee70fa",
+  "prompts": {},
+  "sessions": {
+    "s_954aa9e1902735": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12b40857-2738-469a-a6c8-ce29f34aabce",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Trevor Bossert <trevor@unstructured.io>"
+    }
+  }
+}
