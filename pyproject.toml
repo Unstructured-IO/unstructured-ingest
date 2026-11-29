@@ -169,6 +169,7 @@ test = [
     "office365-rest-python-client",
     "pymilvus",
     "atlassian-python-api",
+    "weaviate-client",
 ]
 
 [project.scripts]
