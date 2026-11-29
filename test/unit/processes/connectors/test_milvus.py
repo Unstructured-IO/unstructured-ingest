@@ -519,6 +519,9 @@ def non_utc_timezone():
     import os
     import time
 
+    if not hasattr(time, "tzset"):
+        pytest.skip("time.tzset is unavailable")
+
     previous = os.environ.get("TZ")
     os.environ["TZ"] = "America/New_York"
     time.tzset()
