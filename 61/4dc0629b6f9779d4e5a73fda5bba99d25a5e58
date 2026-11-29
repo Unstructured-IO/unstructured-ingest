@@ -1,0 +1,31 @@
+CHANGELOG.md
+  s_954aa9e1902735::t_78d4abb8ab6f26 6
+pyproject.toml
+  s_954aa9e1902735::t_2e6d2f30a7cba2 172
+uv.lock
+  s_7bfb6bdfaa33c2::t_fe575993f5f3de 7377,7569
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "614dc0629b6f9779d4e5a73fda5bba99d25a5e58",
+  "prompts": {},
+  "sessions": {
+    "s_7bfb6bdfaa33c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4fffcdfe-eb2e-4132-8232-5ab96eff61ab",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Trevor Bossert <trevor@unstructured.io>"
+    },
+    "s_954aa9e1902735": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12b40857-2738-469a-a6c8-ce29f34aabce",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Trevor Bossert <trevor@unstructured.io>"
+    }
+  }
+}
