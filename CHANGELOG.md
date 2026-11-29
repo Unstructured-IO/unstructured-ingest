@@ -1,3 +1,9 @@
+## [1.12.12]
+
+### Fixes
+
+- **A failed Unicode fix no longer logs document text.** `fix_unescaped_unicode` logged the exception message, which quotes the offending character and its position, plus a chained traceback. It now logs only the exception class name.
+
 ## [1.12.11]
 
 ### Fixes

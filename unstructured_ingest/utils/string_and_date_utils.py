@@ -70,8 +70,8 @@ def fix_unescaped_unicode(text: str, encoding: str = "utf-8") -> str:
         _text.encode(encoding)
         return _text
     except Exception as e:
-        # Return original text if encoding fails
-        logger.warning(f"Failed to fix unescaped Unicode sequences: {e}", exc_info=True)
+        # Return original text if encoding fails; the error text quotes document content
+        logger.warning(f"Failed to fix unescaped Unicode sequences: {type(e).__name__}")
         return text
 
 
