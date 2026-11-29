@@ -3,6 +3,7 @@
 ### Fixes
 
 - **A failed Unicode fix no longer logs document text.** `fix_unescaped_unicode` logged the exception message, which quotes the offending character and its position, plus a chained traceback. It now logs only the exception class name.
+- **Unit tests install `weaviate-client`.** The Weaviate integration-header test imports `weaviate`, but the unit job syncs only the `test` group, so it failed on `main`. The package is now in the `test` group.
 
 ## [1.12.11]
 

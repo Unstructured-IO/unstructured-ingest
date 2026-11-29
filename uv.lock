@@ -7374,6 +7374,7 @@ test = [
     { name = "slack-sdk", extra = ["optional"] },
     { name = "universal-pathlib" },
     { name = "vertexai" },
+    { name = "weaviate-client" },
 ]
 
 [package.metadata]
@@ -7565,6 +7566,7 @@ test = [
     { name = "slack-sdk", extras = ["optional"] },
     { name = "universal-pathlib" },
     { name = "vertexai" },
+    { name = "weaviate-client" },
 ]
 
 [[package]]
