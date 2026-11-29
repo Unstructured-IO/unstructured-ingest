@@ -726,22 +726,33 @@ def _graph_page(items: list[dict], next_link: str | None = None) -> requests.Res
     return response
 
 
-def test_list_objects_follows_next_link():
+@pytest.mark.parametrize("recursive", [False, True])
+def test_list_objects_follows_next_link(recursive):
     """Graph returns folder children in pages; every page must be indexed."""
     from office365.graph_client import GraphClient
 
     next_link = "https://graph.microsoft.com/v1.0/drives/d/items/f/children?$skiptoken=2"
     pages = [
         _graph_page([{"id": "1", "name": "a.txt", "file": {}}], next_link),
-        _graph_page([{"id": "2", "name": "b.txt", "file": {}}]),
+        _graph_page(
+            [
+                {"id": "2", "name": "b.txt", "file": {}},
+                {"id": "subfolder", "name": "nested", "folder": {}},
+            ]
+        ),
     ]
+    expected_names = ["a.txt", "b.txt"]
+    expected_urls = [next_link]
+    if recursive:
+        pages.append(_graph_page([{"id": "3", "name": "c.txt", "file": {}}]))
+        expected_names.append("c.txt")
+        expected_urls.append("https://graph.microsoft.com/v1.0/drives/d/items/subfolder/children")
     client = GraphClient(lambda: {"access_token": "token", "token_type": "Bearer"})
     folder = client.drives["d"].items["f"]
     indexer = OnedriveIndexer(connection_config=Mock(), index_config=OnedriveIndexerConfig())
 
     with patch("requests.get", side_effect=pages) as mock_get:
-        files = indexer.list_objects_sync(folder, recursive=False)
+        files = indexer.list_objects_sync(folder, recursive=recursive)
 
-    assert [f.name for f in files] == ["a.txt", "b.txt"]
-    assert mock_get.call_count == 2
-    assert mock_get.call_args.kwargs["url"] == next_link
+    assert [f.name for f in files] == expected_names
+    assert [call.kwargs["url"] for call in mock_get.call_args_list[1:]] == expected_urls
