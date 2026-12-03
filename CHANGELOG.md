@@ -1,3 +1,9 @@
+## [1.12.12]
+
+### Fixes
+
+- **fix(sql): read epoch timestamps as UTC.** `parse_date_string` turned numeric `date_created`, `date_modified` and `date_processed` values into naive datetimes with `datetime.fromtimestamp`, which uses the local time zone of the machine running the pipeline. The Postgres, SingleStore, Snowflake and SQLite destinations then stored the local wall-clock time, so a `TIMESTAMPTZ` or `TIMESTAMP_TZ` column was shifted by the host's UTC offset. Epoch values are now converted with `tz=timezone.utc`, as the Weaviate destination already does.
+
 ## [1.12.11]
 
 ### Fixes

@@ -1,5 +1,7 @@
 import json
+import time
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import MagicMock
 
@@ -19,6 +21,7 @@ from unstructured_ingest.processes.connectors.sql.sql import (
     SQLUploader,
     SQLUploaderConfig,
     SQLUploadStager,
+    parse_date_string,
 )
 
 
@@ -709,3 +712,16 @@ def test_a_classifier_that_raises_on_the_schema_read_still_passes():
     uploader.classify_write_denial = explode
 
     uploader.check_write_permissions()
+
+
+@pytest.mark.parametrize("date_value", [1704067200000, "1704067200"])
+def test_parse_date_string_epoch_is_utc(monkeypatch: pytest.MonkeyPatch, date_value):
+    monkeypatch.setenv("TZ", "America/New_York")
+    time.tzset()
+    try:
+        parsed = parse_date_string(date_value)
+    finally:
+        monkeypatch.undo()
+        time.tzset()
+    assert parsed == datetime(2024, 1, 1, tzinfo=timezone.utc)
+    assert parsed.utcoffset() is not None
