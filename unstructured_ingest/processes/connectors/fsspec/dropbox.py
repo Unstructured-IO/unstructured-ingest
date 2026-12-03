@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from time import time
 from typing import TYPE_CHECKING, Any, Optional
 
@@ -151,6 +152,14 @@ class DropboxConnectionConfig(FsspecConnectionConfig):
         return e
 
 
+def _as_utc(value: Optional[datetime]) -> Optional[datetime]:
+    # The Dropbox SDK returns naive datetimes in UTC; without tzinfo, .timestamp()
+    # would interpret them as local time.
+    if value is not None and value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value
+
+
 @dataclass
 class DropboxIndexer(FsspecIndexer):
     connection_config: DropboxConnectionConfig
@@ -164,8 +173,8 @@ class DropboxIndexer(FsspecIndexer):
         path = file_info["name"].lstrip("/")
         date_created = None
         date_modified = None
-        server_modified = file_info.get("server_modified")
-        client_modified = file_info.get("client_modified")
+        server_modified = _as_utc(file_info.get("server_modified"))
+        client_modified = _as_utc(file_info.get("client_modified"))
         if server_modified and client_modified and server_modified > client_modified:
             date_created = str(client_modified.timestamp())
             date_modified = str(server_modified.timestamp())
