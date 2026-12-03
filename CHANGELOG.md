@@ -1,3 +1,9 @@
+## [1.12.12]
+
+### Fixes
+
+- **fix(dropbox): read Dropbox modification times as UTC.** The Dropbox SDK returns `client_modified` and `server_modified` as naive datetimes in UTC, and `DropboxIndexer.get_metadata` called `.timestamp()` on them directly, which interprets a naive datetime as local time. On any host not running in UTC, `date_created` and `date_modified` were off by the local UTC offset. Naive values are now marked as UTC before conversion.
+
 ## [1.12.11]
 
 ### Fixes
