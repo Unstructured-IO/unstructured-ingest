@@ -1,0 +1,19 @@
+test/unit/connectors/weaviate/test_integration_header.py
+  s_31a54ec46063f7::t_d6cba77d85139c 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "172af89c3e480469e9fa01cac6ab15e4ef5f8020",
+  "prompts": {},
+  "sessions": {
+    "s_31a54ec46063f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1a7ecef-052a-4c98-a5d4-e47b74b9f725",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Trevor Bossert <trevor@unstructured.io>"
+    }
+  }
+}
