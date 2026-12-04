@@ -34,6 +34,7 @@ EXPECTED_HEADERS = {INTEGRATION_HEADER: f"unstructured-ingest/{__version__}"}
     ],
 )
 def test_get_client_sends_integration_header(factory: str, connection_config):
+    pytest.importorskip("weaviate")
     with (
         patch(f"weaviate.{factory}", return_value=MagicMock()) as connect,
         connection_config.get_client(),
