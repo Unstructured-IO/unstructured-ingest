@@ -73,7 +73,8 @@ def _unavailable(detail: str) -> UserError:
 
 def ensure_service_account_allowed(service_account_email: str) -> None:
     """Refuse a service account whose home project is not in
-    ``GCP_WORKLOAD_IDENTITY_ALLOWED_PROJECTS`` (a comma list; unset allows every project, set but empty allows none)."""
+    ``GCP_WORKLOAD_IDENTITY_ALLOWED_PROJECTS`` (a comma list; unset allows every project,
+    set but empty allows none)."""
     configured = os.environ.get(ALLOWED_PROJECTS_ENV)
     if configured is None:
         return
