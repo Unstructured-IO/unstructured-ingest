@@ -1,0 +1,19 @@
+unstructured_ingest/embed/vertexai_identity.py
+  s_31a54ec46063f7::t_8bf9ba670be6cc 76-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "4b00d3b2f6a8ec44719138e1bc35e2e79570269d",
+  "prompts": {},
+  "sessions": {
+    "s_31a54ec46063f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1a7ecef-052a-4c98-a5d4-e47b74b9f725",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Trevor Bossert <trevor@unstructured.io>"
+    }
+  }
+}
