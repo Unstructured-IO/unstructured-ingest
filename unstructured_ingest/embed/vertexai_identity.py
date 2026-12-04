@@ -172,9 +172,7 @@ def _source(source: str, audience: Optional[str], token_file: Optional[str]) -> 
 def _cached_credentials(
     source: str, broker: str, audience: Optional[str], token_file: Optional[str], target: str
 ) -> Credentials:
-    broker_hop = _hop(
-        _BrokerHop, _source(source, audience, token_file), broker, _BROKER_SCOPES
-    )
+    broker_hop = _hop(_BrokerHop, _source(source, audience, token_file), broker, _BROKER_SCOPES)
     return _hop(_ServiceAccountHop, broker_hop, target, _SCOPES)
 
 
