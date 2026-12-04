@@ -1,0 +1,95 @@
+test/unit/connectors/weaviate/test_integration_header.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 1-43
+test/unit/connectors/notion/types/test_database.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 1-32
+unstructured_ingest/processes/connectors/databricks/volumes.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 153-176,179-185,188
+test/unit/embedders/test_bedrock.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 59-134
+test/integration/connectors/env_setup/minio/source/docker-compose.yaml
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 2,4,11-15,17,24
+test/unit/unstructured/test_chunker.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 1-29
+test/unit/connectors/test_outlook.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 144-178
+test/unit/processes/connectors/test_milvus.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 462-463,473-501
+  s_31a54ec46063f7::t_8b912e689c18c1 502-503
+unstructured_ingest/processes/chunker.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 114-119
+test/integration/connectors/test_milvus.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 30,527-528
+unstructured_ingest/processes/connectors/discord.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 130-131,134-149,156-157
+  s_31a54ec46063f7::t_ea63306c9cfe73 158
+pyproject.toml
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 29-30,197
+unstructured_ingest/processes/connectors/weaviate/cloud.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 132
+unstructured_ingest/processes/connectors/outlook.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 38,348-349,351
+test/unit/chunkers/test_chunkers.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 50-58
+unstructured_ingest/processes/connectors/weaviate/embedded.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 53
+unstructured_ingest/processes/connectors/weaviate/local.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 40-41
+CHANGELOG.md
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 7-71,79-99
+  s_31a54ec46063f7::t_2fa2625ebf3361 6
+  s_31a54ec46063f7::t_65d618832f0983 5,100
+unstructured_ingest/utils/data_prep.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 57-61
+test/unit/connectors/weaviate/test_weaviate_stager.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 1-61
+test/unit/connectors/test_discord.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 1-111
+test/unit/connectors/databricks/test_volumes.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 203-299
+unstructured_ingest/processes/connectors/onedrive.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 50,334-335
+test/unit/utils/test_data_prep.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 3,11-30
+unstructured_ingest/processes/connectors/sharepoint.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 10,53-64,1036-1037
+unstructured_ingest/embed/bedrock.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 91,235,283-284
+test/integration/connectors/env_setup/milvus/docker-compose.yml
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 19,21-23,28
+unstructured_ingest/processes/connectors/weaviate/weaviate.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 6,13,41-46,66-69,105,108,111-114
+test/integration/connectors/test_sharepoint.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 371,376,378-382
+unstructured_ingest/processes/connectors/notion/types/database.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 2,51-55,57
+test/integration/connectors/test_s3.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 51-62,65-66,71-73,75,97-102,107-109,111
+unstructured_ingest/processes/connectors/milvus.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 286-295,297-308
+test/unit/connectors/test_sharepoint.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 162,1561,1566-1652
+  s_31a54ec46063f7::t_e5ff6e8d37e2cb 1653-1654
+unstructured_ingest/utils/string_and_date_utils.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 102-132
+test/unit/connectors/test_onedrive.py
+  s_31a54ec46063f7::t_a1a4fe3d5badcd 1,395-437
+  s_31a54ec46063f7::t_d16859e21b651b 438
+uv.lock
+  s_31a54ec46063f7::t_8a64d54530f5a6 2,31,730,732,734,7401,7653-7674
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "88dca5febef067443ec56f6fb06d4c9b38d78006",
+  "prompts": {},
+  "sessions": {
+    "s_31a54ec46063f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1a7ecef-052a-4c98-a5d4-e47b74b9f725",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Trevor Bossert <trevor@unstructured.io>"
+    }
+  }
+}
