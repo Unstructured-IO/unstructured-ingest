@@ -39,6 +39,8 @@ SERVICE_ACCOUNT_STAGE = "service_account"  # hop 2, broker -> customer SA: the c
 
 _UNIVERSE_DOMAIN = "googleapis.com"
 _SCOPES = ["https://www.googleapis.com/auth/cloud-platform"]
+# The broker token only authorizes the next generateAccessToken call.
+_BROKER_SCOPES = ["https://www.googleapis.com/auth/iam"]
 _STS_TOKEN_URL = "https://sts.googleapis.com/v1/token"
 _GENERATE_ACCESS_TOKEN_URL = (
     "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/{}:generateAccessToken"
@@ -71,14 +73,13 @@ def _unavailable(detail: str) -> UserError:
 
 def ensure_service_account_allowed(service_account_email: str) -> None:
     """Refuse a service account whose home project is not in
-    ``GCP_WORKLOAD_IDENTITY_ALLOWED_PROJECTS`` (a comma list; unset allows every project)."""
-    allowed = {
-        project.strip()
-        for project in os.environ.get(ALLOWED_PROJECTS_ENV, "").split(",")
-        if project.strip()
-    }
+    ``GCP_WORKLOAD_IDENTITY_ALLOWED_PROJECTS`` (a comma list; unset allows every project, set but empty allows none)."""
+    configured = os.environ.get(ALLOWED_PROJECTS_ENV)
+    if configured is None:
+        return
+    allowed = {project.strip() for project in configured.split(",") if project.strip()}
     home = service_account_email.partition("@")[2].removesuffix(_SERVICE_ACCOUNT_SUFFIX)
-    if allowed and home not in allowed:
+    if home not in allowed:
         raise refusal(
             f"Service account {service_account_email} is in a project this deployment does "
             "not allow.",
@@ -115,11 +116,11 @@ class _ServiceAccountHop(_BrokerHop):
     _stage = SERVICE_ACCOUNT_STAGE
 
 
-def _hop(cls: type, source: Credentials, target: str) -> Credentials:
+def _hop(cls: type, source: Credentials, target: str, scopes: list[str]) -> Credentials:
     return cls(
         source,
         target_principal=target,
-        target_scopes=_SCOPES,
+        target_scopes=scopes,
         delegates=[],
         # Pinned: google.auth would otherwise derive the host from the universe and mTLS env.
         iam_endpoint_override=_GENERATE_ACCESS_TOKEN_URL.format(target),
@@ -170,8 +171,10 @@ def _source(source: str, audience: Optional[str], token_file: Optional[str]) -> 
 def _cached_credentials(
     source: str, broker: str, audience: Optional[str], token_file: Optional[str], target: str
 ) -> Credentials:
-    broker_hop = _hop(_BrokerHop, _source(source, audience, token_file), broker)
-    return _hop(_ServiceAccountHop, broker_hop, target)
+    broker_hop = _hop(
+        _BrokerHop, _source(source, audience, token_file), broker, _BROKER_SCOPES
+    )
+    return _hop(_ServiceAccountHop, broker_hop, target, _SCOPES)
 
 
 def vertex_workload_identity_credentials(service_account_email: str) -> Credentials:

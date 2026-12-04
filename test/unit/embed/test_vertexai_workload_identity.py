@@ -438,6 +438,14 @@ def test_allowlist_matches_the_service_account_project(gke, google, wire, monkey
     assert len(wire) == 1
 
 
+def test_an_empty_allowlist_admits_no_project(gke, google, wire, monkeypatch):
+    monkeypatch.setenv("GCP_WORKLOAD_IDENTITY_ALLOWED_PROJECTS", "")
+    with pytest.raises(UserError) as excinfo:
+        _wi_config().get_client()
+    _assert_refused(excinfo, "vertex_project_not_allowed")
+    assert google.calls == [] and wire == []
+
+
 def test_allowed_vertex_project_does_not_admit_a_foreign_service_account(
     gke, google, wire, monkeypatch
 ):
