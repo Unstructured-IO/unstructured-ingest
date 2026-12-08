@@ -1,3 +1,9 @@
+## [1.12.12]
+
+### Fixes
+
+- **The Weaviate integration header test is skipped when `weaviate` is not installed.** `test_get_client_sends_integration_header` patches `weaviate.<factory>`, so it failed with `ModuleNotFoundError` in environments without the optional `weaviate` extra. It now uses `pytest.importorskip`. No change to the package itself.
+
 ## [1.12.11]
 
 ### Fixes
