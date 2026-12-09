@@ -1,3 +1,9 @@
+## [1.12.12]
+
+### Fixes
+
+- **`ChunkerConfig` no longer silently ignores unprefixed chunking options.** `ChunkerConfig(max_characters=1000)` dropped the argument and chunked with the default of 500. `max_characters`, `new_after_n_chars`, `overlap`, `overlap_all`, `multipage_sections`, `include_orig_elements`, `combine_text_under_n_chars` and `combine_under_n_chars` are now accepted as aliases of the `chunk_*` fields. If both spellings are given, the `chunk_*` one wins.
+
 ## [1.12.11]
 
 ### Fixes

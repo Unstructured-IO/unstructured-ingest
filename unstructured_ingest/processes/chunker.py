@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Optional
 
-from pydantic import BaseModel, Field, SecretStr
+from pydantic import AliasChoices, BaseModel, Field, SecretStr
 
 from unstructured_ingest.interfaces.process import BaseProcess
 from unstructured_ingest.logger import logger
@@ -34,40 +34,51 @@ class ChunkerConfig(BaseModel):
 
     chunk_combine_text_under_n_chars: Optional[int] = Field(
         default=None,
+        validation_alias=AliasChoices(
+            "chunk_combine_text_under_n_chars",
+            "combine_text_under_n_chars",
+            "combine_under_n_chars",
+        ),
         description="Combine consecutive chunks when the first does not exceed this length and"
         " the second will fit without exceeding the hard-maximum length. Only"
         " operative for 'by_title' chunking-strategy.",
     )
     chunk_include_orig_elements: Optional[bool] = Field(
         default=None,
+        validation_alias=AliasChoices("chunk_include_orig_elements", "include_orig_elements"),
         description="When chunking, add the original elements consolidated to form each chunk to"
         " `.metadata.orig_elements` on that chunk.",
     )
     chunk_max_characters: int = Field(
         default=CHUNK_MAX_CHARS_DEFAULT,
+        validation_alias=AliasChoices("chunk_max_characters", "max_characters"),
         description="Hard maximum chunk length. No chunk will exceed this length. An oversized"
         " element will be divided by text-splitting to fit this window.",
     )
     chunk_multipage_sections: bool = Field(
         default=CHUNK_MULTI_PAGE_DEFAULT,
+        validation_alias=AliasChoices("chunk_multipage_sections", "multipage_sections"),
         description="Ignore page boundaries when chunking such that elements from two different"
         " pages can appear in the same chunk. Only operative for 'by_title'"
         " chunking-strategy.",
     )
     chunk_new_after_n_chars: Optional[int] = Field(
         default=None,
+        validation_alias=AliasChoices("chunk_new_after_n_chars", "new_after_n_chars"),
         description="Soft-maximum chunk length. Another element will not be added to a chunk of"
         " this length even when it would fit without exceeding the hard-maximum"
         " length.",
     )
     chunk_overlap: Optional[int] = Field(
         default=None,
+        validation_alias=AliasChoices("chunk_overlap", "overlap"),
         description="Prefix chunk text with last overlap=N characters of prior chunk. Only"
         " applies to oversized chunks divided by text-splitting. To apply overlap to"
         " non-oversized chunks use the --overlap-all option.",
     )
     chunk_overlap_all: Optional[bool] = Field(
         default=None,
+        validation_alias=AliasChoices("chunk_overlap_all", "overlap_all"),
         description="Apply overlap to chunks formed from whole elements as well as those formed"
         " by text-splitting oversized elements. Overlap length is take from --overlap"
         " option value.",
