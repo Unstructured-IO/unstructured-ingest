@@ -7149,6 +7149,11 @@ hubspot = [
 huggingface = [
     { name = "sentence-transformers" },
 ]
+hydradb = [
+    { name = "cymple" },
+    { name = "neo4j-rust-ext" },
+    { name = "networkx" },
+]
 ibm-watsonx-s3 = [
     { name = "httpx" },
     { name = "pandas" },
@@ -7404,6 +7409,7 @@ requires-dist = [
     { name = "click" },
     { name = "confluent-kafka", marker = "extra == 'kafka'" },
     { name = "couchbase", marker = "extra == 'couchbase'" },
+    { name = "cymple", marker = "extra == 'hydradb'" },
     { name = "cymple", marker = "extra == 'neo4j'" },
     { name = "databricks-sdk", marker = "extra == 'databricks-volumes'", specifier = ">=0.85.0" },
     { name = "databricks-sql-connector", marker = "extra == 'databricks-delta-tables'" },
@@ -7436,7 +7442,9 @@ requires-dist = [
     { name = "msal", marker = "extra == 'onedrive'" },
     { name = "msal", marker = "extra == 'outlook'" },
     { name = "msal", marker = "extra == 'sharepoint'" },
+    { name = "neo4j-rust-ext", marker = "extra == 'hydradb'" },
     { name = "neo4j-rust-ext", marker = "extra == 'neo4j'" },
+    { name = "networkx", marker = "extra == 'hydradb'" },
     { name = "networkx", marker = "extra == 'neo4j'" },
     { name = "notion-client", marker = "extra == 'notion'" },
     { name = "office365-rest-python-client", marker = "extra == 'onedrive'" },
@@ -7524,7 +7532,7 @@ requires-dist = [
     { name = "weaviate-client", marker = "extra == 'weaviate'" },
     { name = "wikipedia", marker = "extra == 'wikipedia'" },
 ]
-provides-extras = ["airtable", "astradb", "azure", "azure-ai-search", "azure-openai", "bedrock", "biomed", "box", "chroma", "clarifai", "confluence", "couchbase", "databricks-delta-tables", "databricks-volumes", "delta-table", "discord", "doc", "docx", "dropbox", "duckdb", "elasticsearch", "epub", "gcs", "github", "gitlab", "google-drive", "hubspot", "huggingface", "ibm-watsonx-s3", "image", "jira", "kafka", "kdbai", "lancedb", "md", "milvus", "mixedbreadai", "mongodb", "neo4j", "notion", "octoai", "odt", "onedrive", "openai", "opensearch", "org", "outlook", "pdf", "pinecone", "postgres", "ppt", "pptx", "qdrant", "reddit", "redis", "remote", "rst", "rtf", "s3", "salesforce", "sftp", "sharepoint", "singlestore", "slack", "snowflake", "teradata", "togetherai", "tsv", "vastdb", "vectara", "vertexai", "voyageai", "weaviate", "wikipedia", "xlsx", "zendesk"]
+provides-extras = ["airtable", "astradb", "azure", "azure-ai-search", "azure-openai", "bedrock", "biomed", "box", "chroma", "clarifai", "confluence", "couchbase", "databricks-delta-tables", "databricks-volumes", "delta-table", "discord", "doc", "docx", "dropbox", "duckdb", "elasticsearch", "epub", "gcs", "github", "gitlab", "google-drive", "hubspot", "huggingface", "hydradb", "ibm-watsonx-s3", "image", "jira", "kafka", "kdbai", "lancedb", "md", "milvus", "mixedbreadai", "mongodb", "neo4j", "notion", "octoai", "odt", "onedrive", "openai", "opensearch", "org", "outlook", "pdf", "pinecone", "postgres", "ppt", "pptx", "qdrant", "reddit", "redis", "remote", "rst", "rtf", "s3", "salesforce", "sftp", "sharepoint", "singlestore", "slack", "snowflake", "teradata", "togetherai", "tsv", "vastdb", "vectara", "vertexai", "voyageai", "weaviate", "wikipedia", "xlsx", "zendesk"]
 
 [package.metadata.requires-dev]
 lint = [{ name = "ruff" }]
