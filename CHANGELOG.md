@@ -1,3 +1,9 @@
+## [1.12.12]
+
+### Enhancements
+
+- **feat(hydradb): write the document graph to HydraDB.** The only graph destination was Neo4j, so a pipeline that already builds the lexical graph (a document, its chunks and elements, the order edges, and optional entities) could not land that graph in HydraDB. The new `hydradb` destination stages that same graph and writes it over Bolt with the `neo4j` driver. HydraDB accepts a smaller OpenCypher than Neo4j, and the write path follows that subset: node ids are non-negative integers derived from the original string ids, labels are set statically, properties are scalars, and each statement auto-commits. Embeddings are stored as a JSON string on `embeddings`. HydraDB has no vector index and no vector-property procedure, so nothing is indexed for similarity search. Uploading a document again deletes the previous chunks and elements with a directed `PART_OF_DOCUMENT` match and `DETACH DELETE`, then writes the new graph. An entity relationship whose name is not ASCII letters, digits, `_`, `.`, or `-` is refused: HydraDB will not accept it as a relationship type, and the batch write cannot store the original name as a property. Install with `pip install "unstructured-ingest[hydradb]"`.
+
 ## [1.12.11]
 
 ### Fixes
