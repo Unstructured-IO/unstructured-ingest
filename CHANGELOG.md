@@ -1,3 +1,9 @@
+## [1.12.12]
+
+### Fixes
+
+- **Hugging Face embeddings work with `batch_size=None`.** Queries and documents now use the batch size in `encode_kwargs` or the Sentence Transformers default when the top-level setting is `None`. An explicit batch size still takes precedence and no longer changes the stored options.
+
 ## [1.12.11]
 
 ### Fixes

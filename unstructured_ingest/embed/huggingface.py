@@ -41,8 +41,9 @@ class HuggingFaceEmbeddingConfig(EmbeddingConfig):
         )
 
     def get_encoder_kwargs(self) -> dict:
-        encoder_kwargs = self.encode_kwargs or {}
-        encoder_kwargs["batch_size"] = self.batch_size
+        encoder_kwargs = dict(self.encode_kwargs or {})
+        if self.batch_size is not None:
+            encoder_kwargs["batch_size"] = self.batch_size
         return encoder_kwargs
 
 
