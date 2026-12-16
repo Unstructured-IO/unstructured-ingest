@@ -89,6 +89,8 @@ def build_html(
     html = []
     # extract current block's html
     if isinstance(current_block["block"].block, notion_blocks.BulletedListItem):
+        if numbered_list:
+            numbered_list, html = flush_list("numbered_list", numbered_list, html)
         if bulleted_list and current_block["parent_id"] != bulleted_list[-1][0]:
             bulleted_list, html = flush_list("bulleted_list", bulleted_list, html)
         bulleted_list.append(
@@ -97,6 +99,8 @@ def build_html(
         if bulleted_list and current_block["peers_rank"] == current_block["peers_count"] - 1:
             bulleted_list, html = flush_list("bulleted_list", bulleted_list, html)
     elif isinstance(current_block["block"].block, notion_blocks.NumberedListItem):
+        if bulleted_list:
+            bulleted_list, html = flush_list("bulleted_list", bulleted_list, html)
         if numbered_list and current_block["parent_id"] != numbered_list[-1][0]:
             numbered_list, html = flush_list("numbered_list", numbered_list, html)
         numbered_list.append(
@@ -130,6 +134,13 @@ def build_html(
                 )
                 if child_html:
                     children_html.append(child_html)
+        # child pages and databases are skipped above, so when one of them is the last child
+        # the list before it is still pending
+        block_id = current_block["block"].id
+        if bulleted_list and bulleted_list[-1][0] == block_id:
+            bulleted_list, children_html = flush_list("bulleted_list", bulleted_list, children_html)
+        if numbered_list and numbered_list[-1][0] == block_id:
+            numbered_list, children_html = flush_list("numbered_list", numbered_list, children_html)
         if isinstance(current_block["block"].block, notion_blocks.Column):
             html.append(
                 Div(

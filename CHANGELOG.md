@@ -1,3 +1,9 @@
+## [1.12.12]
+
+### Fixes
+
+- **fix(notion): keep lists that are followed by a sub-page, a sub-database or the other list type.** The Notion page converter holds list items back until the list ends, but it did not notice the end of a bulleted or numbered list when a sub-page or sub-database was the last block after it, or when a list of the other type followed. The whole list was then missing from the HTML, and lists of mixed types nested in each other could come out in the wrong order. All lists are now written, in the order they have on the page.
+
 ## [1.12.11]
 
 ### Fixes
