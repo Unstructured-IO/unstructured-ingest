@@ -68,7 +68,8 @@ class ProcessorConfig(BaseModel):
     )
 
     # Used to keep track of state in pipeline
-    status: dict = Field(default_factory=dict)
+    # Holds a multiprocessing proxy after a parallel run, which pydantic cannot serialize
+    status: dict = Field(default_factory=dict, exclude=True)
     semaphore: Optional[Semaphore] = Field(init=False, default=None, exclude=True)
 
     def model_post_init(self, __context: Any) -> None:
