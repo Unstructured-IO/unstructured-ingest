@@ -1,3 +1,9 @@
+## [1.12.12]
+
+### Fixes
+
+- **fix: reuse a `ProcessorConfig` across pipelines with `num_processes > 1`.** The first run stored a multiprocessing proxy in the config's `status`, and the next pipeline failed with a `PydanticSerializationError` while logging its configuration. `status` is runtime state, so it is now left out when the config is serialized.
+
 ## [1.12.11]
 
 ### Fixes
