@@ -1,4 +1,3 @@
-import glob
 import json
 import shutil
 from dataclasses import dataclass, field
@@ -77,7 +76,7 @@ class LocalIndexer(Indexer):
     def list_files(self) -> list[Path]:
         input_path = self.index_config.path
         if input_path.is_file():
-            return [Path(s) for s in glob.glob(f"{self.index_config.path}")]
+            return [input_path]
         files = []
         if self.index_config.recursive:
             files.extend(list(input_path.rglob("*")))
