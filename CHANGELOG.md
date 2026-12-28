@@ -1,3 +1,9 @@
+## [1.12.12]
+
+### Fixes
+
+- **The local indexer now reads an explicitly selected file literally.** A path such as `report[1].pdf` was expanded as a glob even after the indexer confirmed the file existed. This could silently skip the file or index a neighboring `report1.pdf` under the requested name.
+
 ## [1.12.11]
 
 ### Fixes
