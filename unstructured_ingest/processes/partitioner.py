@@ -1,3 +1,4 @@
+import hashlib
 from abc import ABC
 from dataclasses import dataclass
 from pathlib import Path
@@ -159,13 +160,32 @@ class Partitioner(BaseProcess, ABC):
             filesize_bytes: Optional[int] = None
 
         metadata = metadata or {}
-        logger.debug(f"using local partition with kwargs: {self.config.to_partition_kwargs()}")
+        source = filename.resolve()
+        partition_kwargs = self.config.to_partition_kwargs()
+        if (
+            partition_kwargs.get("extract_image_block_types")
+            or partition_kwargs.get("extract_images_in_pdf")
+        ) and not (
+            partition_kwargs.get("extract_image_block_to_payload")
+            or partition_kwargs.get("extract_image_block_output_dir")
+        ):
+            from unstructured.partition.utils.config import env_config
+
+            # Figure names restart on each document, including files with the same basename.
+            root = (
+                Path(env_config.GLOBAL_WORKING_PROCESS_DIR)
+                if env_config.GLOBAL_WORKING_DIR_ENABLED
+                else Path.cwd()
+            )
+            source_id = hashlib.sha256(str(source).encode()).hexdigest()[:16]
+            partition_kwargs["extract_image_block_output_dir"] = str(root / "figures" / source_id)
+        logger.debug(f"using local partition with kwargs: {partition_kwargs}")
         logger.debug(f"partitioning file {filename} with metadata {metadata}")
         try:
             elements = partition(
-                filename=str(filename.resolve()),
+                filename=str(source),
                 data_source_metadata=FileDataSourceMetadata.from_dict(metadata),
-                **self.config.to_partition_kwargs(),
+                **partition_kwargs,
             )
         except ValueError as sdk_error:
             if (
