@@ -1,3 +1,9 @@
+## [1.12.12]
+
+### Fixes
+
+- **Check the embedding count for each document batch.** If a provider returns too few or too many vectors, the sync and async base encoders now stop before assigning any embeddings. Previously, mismatches in separate batches could cancel out and attach vectors to the wrong text.
+
 ## [1.12.11]
 
 ### Fixes

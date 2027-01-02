@@ -4,10 +4,17 @@ from typing import Any, Optional
 
 from pydantic import BaseModel, Field
 
+from unstructured_ingest.error import ProviderError
 from unstructured_ingest.utils.data_prep import batch_generator
 from unstructured_ingest.utils.dep_check import requires_dependencies
 
 EMBEDDINGS_KEY = "embeddings"
+
+
+def _check_embedding_count(expected: int, actual: int) -> None:
+    # A short batch and an oversized one can still have the right combined count.
+    if actual != expected:
+        raise ProviderError(f"Received {actual} embeddings for {expected} texts in a batch")
 
 
 class EmbeddingConfig(BaseModel):
@@ -71,6 +78,7 @@ class BaseEmbeddingEncoder(BaseEncoder, ABC):
         try:
             for batch in batch_generator(texts, batch_size=self.config.batch_size or len(texts)):
                 embeddings_batch = self.embed_batch(client=client, batch=batch)
+                _check_embedding_count(expected=len(batch), actual=len(embeddings_batch))
                 all_embeddings.extend(embeddings_batch)
         except Exception as e:
             raise self.wrap_error(e=e)
@@ -127,6 +135,7 @@ class AsyncBaseEmbeddingEncoder(BaseEncoder, ABC):
         try:
             for batch in batch_generator(texts, batch_size=self.config.batch_size or len(texts)):
                 embeddings_batch = await self.embed_batch(client=client, batch=batch)
+                _check_embedding_count(expected=len(batch), actual=len(embeddings_batch))
                 all_embeddings.extend(embeddings_batch)
         except Exception as e:
             raise self.wrap_error(e=e)
