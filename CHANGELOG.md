@@ -1,3 +1,9 @@
+## [1.12.12]
+
+### Fixes
+
+- **Preserve application logging when starting a pipeline.** Ingest keeps its records on the `unstructured_ingest` logger and leaves the application's root handlers in place. Starting another pipeline in the same process no longer adds a duplicate stream handler.
+
 ## [1.12.11]
 
 ### Fixes
